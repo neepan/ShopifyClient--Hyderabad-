@@ -1,0 +1,10 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Opencode Basic Apparel",
+    "theme_author": "Opencode",
+    "theme_version": "1.0.0",
+    "theme_support_email": "support@example.com",
+    "theme_documentation_url": "https://example.com/docs"
+  }
+]

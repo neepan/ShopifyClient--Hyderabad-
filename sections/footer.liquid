@@ -1,0 +1,60 @@
+<footer class="site-footer" data-section-id="{{ section.id }}" data-section-type="footer">
+  <div class="container footer-grid">
+    
+    <div class="footer-brand fade-in-up">
+      <h2>OPENCODE</h2>
+      <p>We create thoughtfully designed, organic clothing crafted for longevity and effortless everyday style.</p>
+      
+      <form class="newsletter-form" action="/contact#contact_form" method="post">
+        <input type="hidden" name="form_type" value="customer">
+        <input type="hidden" name="contact[tags]" value="newsletter">
+        <input type="email" name="contact[email]" class="newsletter-input" placeholder="Join our newsletter" required>
+        <button type="submit" class="newsletter-btn">Subscribe</button>
+      </form>
+    </div>
+
+    <div class="footer-links fade-in-up" style="transition-delay: 0.1s;">
+      <h3 class="footer-heading">Shop</h3>
+      <ul>
+        <li><a href="#">New Arrivals</a></li>
+        <li><a href="#">Best Sellers</a></li>
+        <li><a href="#">The Linen Collection</a></li>
+        <li><a href="#">Gift Cards</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-links fade-in-up" style="transition-delay: 0.2s;">
+      <h3 class="footer-heading">Support</h3>
+      <ul>
+        <li><a href="#">Contact Us</a></li>
+        <li><a href="#">Shipping & Returns</a></li>
+        <li><a href="#">FAQ</a></li>
+        <li><a href="#">Size Guide</a></li>
+      </ul>
+    </div>
+
+  </div>
+
+  <div class="container footer-bottom">
+    <div class="copyright">
+      &copy; {{ 'now' | date: '%Y' }} Opencode Studios. All rights reserved.
+    </div>
+    <div class="legal-links">
+      <a href="#">Privacy Policy</a> &nbsp;|&nbsp;
+      <a href="#">Terms of Service</a>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    {
+      "type": "text",
+      "id": "newsletter_heading",
+      "label": "Newsletter Heading"
+    }
+  ]
+}
+{% endschema %}

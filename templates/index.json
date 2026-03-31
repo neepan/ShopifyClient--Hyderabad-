@@ -1,0 +1,18 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {
+      }
+    },
+    "main": {
+      "type": "main-product",
+      "settings": {
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "main"
+  ]
+}

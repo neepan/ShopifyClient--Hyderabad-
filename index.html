@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>AURA LINEN | The Signature Tunic</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link href="./assets/base.css" rel="stylesheet" type="text/css">
+    
+    <!-- Theme setup script to prevent flash of wrong theme -->
+    <script>
+      const currentTheme = localStorage.getItem('theme') || 'light';
+      document.documentElement.setAttribute('data-theme', currentTheme);
+    </script>
+  </head>
+
+  <body>
+    
+    <!-- HEADER -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <div class="header-logo">
+          <a href="index.html">AURA LINEN</a>
+        </div>
+        <nav class="header-nav">
+          <a href="#our-story" class="nav-link">Our Story</a>
+          <a href="#benefits" class="nav-link">Materials</a>
+          <a href="product.html" class="nav-link">The Tunic</a>
+        </nav>
+        <div class="header-actions">
+          
+          <!-- Dark/Light Theme Toggle -->
+          <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle dark mode">
+            <svg class="sun-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" width="22" height="22" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+            <svg class="moon-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" width="22" height="22" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+          </button>
+
+          <a href="product.html" class="cart-icon" aria-label="Cart">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="24" height="24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
+            <span class="cart-count">0</span>
+          </a>
+          <a href="product.html" class="btn-header-buy">Shop Now</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+
+      <!-- HERO BANNER -->
+      <section class="hero-banner">
+        <img class="hero-bg" src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=2000&q=80" alt="Linen Tunic" loading="eager">
+        <div class="hero-overlay"></div>
+        <div class="hero-content fade-in-up">
+          <h1 class="hero-title">One Tunic.<br>Endless Possibilities.</h1>
+          <p class="hero-subtitle">Meet the only piece of clothing you'll ever need. Woven from 100% organic French flax, designed to last a lifetime.</p>
+          <a href="product.html" class="btn-primary" style="background:#fff; color:#1a1a1a !important; border-color:#fff;">Shop The Tunic</a>
+        </div>
+      </section>
+
+      <!-- VALUE PROPS -->
+      <section id="benefits" class="value-props">
+        <div class="container">
+          <div class="props-grid">
+            <div class="fade-in-up" style="transition-delay: 0.1s;">
+              <svg class="prop-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path></svg>
+              <h3 class="prop-title">100% Organic Flax</h3>
+              <p class="prop-text">Grown in Normandy, our linen gets softer, stronger, and more beautiful with every wash.</p>
+            </div>
+            <div class="fade-in-up" style="transition-delay: 0.2s;">
+              <svg class="prop-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+              <h3 class="prop-title">Thermoregulating</h3>
+              <p class="prop-text">Naturally breathable. It keeps you cool in the scorching summer and warm during brisk evenings.</p>
+            </div>
+            <div class="fade-in-up" style="transition-delay: 0.3s;">
+              <svg class="prop-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+              <h3 class="prop-title">Ethically Crafted</h3>
+              <p class="prop-text">Made in small batches by artisans who are paid fairly and work in exceptional conditions.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STORY SECTION (Split) -->
+      <section id="our-story" class="story-section">
+        <div class="story-image fade-in-left">
+          <img src="https://images.unsplash.com/photo-1584916201218-f4242ceb4809?auto=format&fit=crop&w=1200&q=80" alt="Details of Linen">
+        </div>
+        <div class="story-content fade-in-right">
+          <span class="story-label">The Inspiration</span>
+          <h2 class="story-title">We removed the excess.</h2>
+          <p class="story-text">The fashion industry is obsessed with "more". More seasons, more trends, more waste. We wanted to create the exact opposite.</p>
+          <p class="story-text">After two years of prototyping, we perfected <em>The Signature Tunic</em>. A masterclass in minimalism, designed to flatter every body type, effortlessly transitioning from morning coffee to evening dinners.</p>
+          <a href="product.html" class="btn-primary" style="margin-top: 1rem;">Discover The Details</a>
+        </div>
+      </section>
+
+      <!-- CTA BANNER -->
+      <section class="cta-banner fade-in-up">
+        <div class="container">
+          <h2>Loved by Minimalists</h2>
+          <p>"The absolute best piece of clothing I own. I wear it to the beach, to the office, and to bed. It just keeps getting softer." — Sarah M.</p>
+          <a href="product.html" class="btn-primary">Shop The Collection</a>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div class="footer-brand fade-in-up">
+          <h2>AURA LINEN</h2>
+          <p>The single product store doing one thing perfectly. Woven with intention, worn with ease.</p>
+        </div>
+        <div class="footer-bottom-links fade-in-up" style="display:flex; align-items:center; justify-content: flex-end;">
+          <ul class="footer-links">
+            <li><a href="product.html">Shop The Tunic</a></li>
+            <li><a href="#our-story">Our Story</a></li>
+            <li><a href="#">Sustainability</a></li>
+            <li><a href="#">Contact Us</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <div class="copyright">&copy; 2026 Aura Linen. All rights reserved.</div>
+        <div class="legal-links">
+          <a href="#">Privacy Policy</a> &nbsp;|&nbsp; <a href="#">Terms of Service</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Theme Toggle Logic
+      const themeToggle = document.getElementById('theme-toggle');
+      if (themeToggle) {
+        themeToggle.addEventListener('click', () => {
+          let theme = document.documentElement.getAttribute('data-theme');
+          let switchToTheme = theme === 'light' ? 'dark' : 'light';
+          document.documentElement.setAttribute('data-theme', switchToTheme);
+          localStorage.setItem('theme', switchToTheme);
+        });
+      }
+
+      // Sticky header effect
+      const header = document.querySelector('.site-header');
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 50) {
+          header.classList.add('scrolled');
+        } else {
+          header.classList.remove('scrolled');
+        }
+        
+        // Simple parallax for hero
+        const scrolled = window.pageYOffset;
+        const heroBg = document.querySelector('.hero-bg');
+        if(heroBg) heroBg.style.transform = `translateY(${scrolled * 0.4}px)`;
+      });
+
+      // Intersection Observer for scroll animations
+      document.addEventListener("DOMContentLoaded", function() {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.15, rootMargin: "0px 0px -50px 0px" });
+
+        document.querySelectorAll('.fade-in-up, .fade-in-left, .fade-in-right').forEach(el => observer.observe(el));
+      });
+    </script>
+  </body>
+</html>

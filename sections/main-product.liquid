@@ -1,0 +1,124 @@
+<div class="featured-product container" data-section-id="{{ section.id }}" data-section-type="product">
+  {%- assign product = all_products[section.settings.product] -%}
+  {%- assign demo_mode = true -%}
+  {%- if product != blank -%}
+    {%- assign demo_mode = false -%}
+  {%- endif -%}
+
+  <!-- Media Section -->
+  <div class="product-media">
+    {%- if demo_mode -%}
+      <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Minimalist Linen Dress" width="1200" height="1500" loading="lazy">
+    {%- else -%}
+      <img src="{{ product.featured_image | img_url: '1200x' }}" alt="{{ product.featured_image.alt | escape }}" width="1200" height="1500" loading="lazy">
+    {%- endif -%}
+  </div>
+
+  <!-- Info Section -->
+  <div class="product-info">
+    <span class="product-vendor">
+      {%- if demo_mode -%}Opencode Studios{%- else -%}{{ product.vendor }}{%- endif -%}
+    </span>
+    
+    <h1 class="product-title">
+      {%- if demo_mode -%}The Classic Linen Tunic{%- else -%}{{ product.title }}{%- endif -%}
+    </h1>
+    
+    <div class="product-price">
+      {%- if demo_mode -%}
+        $120.00
+      {%- else -%}
+        {{ product.price | money }}
+      {%- endif -%}
+    </div>
+
+    <div class="product-description">
+      {%- if demo_mode -%}
+        Elevate your everyday wardrobe with our Classic Linen Tunic. Crafted from 100% organic European linen, this piece offers unparalleled breathability and a beautifully relaxed drape. Perfect for layering or wearing solo during warm summer days. Ethically made to last a lifetime.
+      {%- else -%}
+        {{ product.description }}
+      {%- endif -%}
+    </div>
+
+    <!-- Interactive Form -->
+    <div class="product-form">
+      {%- if demo_mode == false and product.has_only_default_variant == false -%}
+        <div class="product-options">
+          {%- for option in product.options_with_values -%}
+            <div class="option-group">
+              <label>{{ option.name }}</label>
+              <div class="swatches">
+                {%- for value in option.values -%}
+                  <span class="option-swatch {% if forloop.first %}active{% endif %}">{{ value }}</span>
+                {%- endfor -%}
+              </div>
+            </div>
+          {%- endfor -%}
+        </div>
+      {%- elsif demo_mode -%}
+        <div class="product-options">
+          <div class="option-group">
+            <label>Size</label>
+            <div class="swatches">
+              <span class="option-swatch">XS</span>
+              <span class="option-swatch active">S</span>
+              <span class="option-swatch">M</span>
+              <span class="option-swatch">L</span>
+            </div>
+          </div>
+          <div class="option-group">
+            <label>Color</label>
+            <div class="swatches">
+              <span class="option-swatch active" style="background-color: #eaddcf;">Oat</span>
+              <span class="option-swatch" style="background-color: #222; color: #fff;">Noir</span>
+            </div>
+          </div>
+        </div>
+      {%- endif -%}
+
+      <form method="post" action="/cart/add" class="add-to-cart-form">
+        {%- unless demo_mode -%}
+          <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+        {%- endunless -%}
+        <button type="button" class="btn-add-to-cart" {% if demo_mode %}onclick="alert('Demo Mode: Added to Cart!')"{% endif %}>
+          Add to Cart &mdash; {%- if demo_mode -%}$120.00{%- else -%}{{ product.price | money }}{%- endif -%}
+        </button>
+      </form>
+    </div>
+
+    <!-- Features block -->
+    <div class="product-features">
+      <div class="feature-item">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+        <span>Free Worldwide Shipping</span>
+      </div>
+      <div class="feature-item">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+        <span>30-Day Easy Returns</span>
+      </div>
+      <div class="feature-item">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+        <span>100% Organic Materials</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Featured Product",
+  "settings": [
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Product"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured Product",
+      "category": "Product"
+    }
+  ]
+}
+{% endschema %}
